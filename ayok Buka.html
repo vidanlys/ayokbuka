@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pilihan Yes or No</title>
+  <style>
+    /* Style dasar untuk halaman dengan background romantis */
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: url('https://i.ibb.co/5XYrjTw4/d79f8797c5c254b78f8177e2cfd795af.jpg') no-repeat center center fixed; /* Gambar background romantis dari link yang diberikan */
+      background-size: cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Box untuk menampilkan pertanyaan */
+    .question-box {
+      background-color: rgba(255, 255, 255, 0.7); /* Latar belakang putih transparan untuk box */
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 300px;
+      font-size: 20px;
+      z-index: 1;
+    }
+
+    /* Tombol Yes dan No */
+    .btn {
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .yes {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .no {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    /* Style untuk popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .popup-content {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 30px;
+      color: #e83e8c;
+    }
+
+    .popup .close {
+      cursor: pointer;
+      padding: 10px 15px;
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+
+    /* Animasi untuk hati yang bergerak */
+    .love-heart {
+      position: absolute;
+      font-size: 30px;
+      color: #ff69b4;
+      animation: floatHeart 5s linear infinite;
+    }
+
+    /* Animasi gerakan hati */
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-200px) scale(1.5);
+      }
+      100% {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Hati bergerak secara acak */
+    .love-heart:nth-child(1) {
+      left: 10%;
+      animation-duration: 8s;
+      animation-delay: 0s;
+    }
+
+    .love-heart:nth-child(2) {
+      left: 30%;
+      animation-duration: 7s;
+      animation-delay: 2s;
+    }
+
+    .love-heart:nth-child(3) {
+      left: 50%;
+      animation-duration: 6s;
+      animation-delay: 4s;
+    }
+
+    .love-heart:nth-child(4) {
+      left: 70%;
+      animation-duration: 5s;
+      animation-delay: 1s;
+    }
+
+    .love-heart:nth-child(5) {
+      left: 90%;
+      animation-duration: 6s;
+      animation-delay: 3s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hati yang bergerak di background -->
+  <div class="love-heart">❤️</div>
+  <div class="love-heart">❤️</div>
+  <div class="love-heart">❤️</div>
+  <div class="love-heart">❤️</div>
+  <div class="love-heart">❤️</div>
+
+  <!-- Box pertanyaan -->
+  <div class="question-box">
+    <p>Mau balikan gak?</p>
+    <button class="btn yes" onclick="showLovePopup()">Yes</button>
+    <button class="btn no" onclick="moveNoButton()">No</button>
+  </div>
+
+  <!-- Popup Love -->
+  <div class="popup" id="lovePopup">
+    <div class="popup-content">
+      ❤️ Love ❤️
+      <button class="close" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Fungsi untuk menampilkan popup Love saat Yes ditekan
+    function showLovePopup() {
+      document.getElementById('lovePopup').style.display = 'flex';  // Menampilkan popup Love
+    }
+
+    // Fungsi untuk menutup popup Love
+    function closePopup() {
+      document.getElementById('lovePopup').style.display = 'none';  // Menutup popup
+    }
+
+    // Fungsi untuk memindahkan tombol No secara acak setiap kali tombol No ditekan
+    function moveNoButton() {
+      var button = document.querySelector('.no');
+      var randomX = Math.floor(Math.random() * 300) + 50; // Random posisi X
+      var randomY = Math.floor(Math.random() * 300) + 50; // Random posisi Y
+
+      // Pindahkan tombol No ke posisi acak
+      button.style.position = 'absolute';
+      button.style.left = randomX + 'px';
+      button.style.top = randomY + 'px';
+    }
+  </script>
+
+</body>
+</html>
